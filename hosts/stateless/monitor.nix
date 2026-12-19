@@ -13,7 +13,7 @@
   networking.hostName = "monitor";
 
   # Secrets
-  sops.defaultSopsFile = ../../secrets/monitor.yaml;
+  sops.defaultSopsFile = ../../secrets/stateless/monitor.yaml;
 
   networking = {
     interfaces.eth0.ipv4.addresses = [{

@@ -14,7 +14,7 @@
   networking.hostName = "misskey-main";
 
   # Secrets
-  sops.defaultSopsFile = ../../secrets/misskey-main.yaml;
+  sops.defaultSopsFile = ../../secrets/stateful/misskey-main.yaml;
 
   # Misskey
   services.misskey-docker = {
@@ -27,7 +27,7 @@
   # Misskey backup
   services.misskey-docker-backup = {
     enable = true;
-    sopsFile = ../../secrets/rclone-backup.yaml;
+    sopsFile = ../../secrets/stateful/rclone-backup.yaml;
   };
 
   # System state version
