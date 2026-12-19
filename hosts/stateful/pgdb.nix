@@ -1,8 +1,8 @@
 { ... }: {
   imports = [
-    ../services/postgres
-    ../services/grafana-alloy
-    ../services/grafana-alloy/postgres.nix
+    ../../services/postgres
+    ../../services/grafana-alloy
+    ../../services/grafana-alloy/postgres.nix
   ];
 
   # Networking

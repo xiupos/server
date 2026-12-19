@@ -9,6 +9,13 @@ deploy:
 deploy-on hostname:
   {{colmena}} apply --on {{hostname}} --parallel 1
 
+deploy-stateless:
+  {{colmena}} apply --on @stateless --parallel 1
+
+[confirm("Deploy to the stateful hosts?")]
+deploy-stateful:
+  {{colmena}} apply --on @stateful --parallel 1
+
 build:
   {{colmena}} build --parallel 1
 

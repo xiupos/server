@@ -6,6 +6,11 @@ just deploy-on [host name]
 nix run github:zhaofengli/colmena -- apply --on [host name]
 ```
 
+Hosts are split into layers (`hosts/stateless/`, `hosts/stateful/`), tagged in `flake.nix`.
+
+- `just deploy-stateless`: hosts rebuilt from this repo, no backups
+- `just deploy-stateful`: hosts holding data; asks for confirmation
+
 ## LXC
 
 - Network: IPv4, IPv6 -> DHCP

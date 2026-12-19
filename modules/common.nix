@@ -8,6 +8,12 @@
   systemd.services.tailscaled.restartIfChanged = false;
   systemd.services.dhcpcd.restartIfChanged = false;
 
+  # SSH
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+  };
+
   # Timezone
   time.timeZone = "Asia/Tokyo";
 

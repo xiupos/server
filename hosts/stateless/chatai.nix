@@ -1,10 +1,10 @@
 { arion, ... }: {
   imports = [
     arion.nixosModules.arion
-    ../modules/docker.nix
-    ../services/open-webui
-    ../services/grafana-alloy
-    ../services/grafana-alloy/docker.nix
+    ../../modules/docker.nix
+    ../../services/open-webui
+    ../../services/grafana-alloy
+    ../../services/grafana-alloy/docker.nix
   ];
 
   # Networking

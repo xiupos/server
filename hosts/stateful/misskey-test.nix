@@ -1,20 +1,20 @@
 { arion, ... }: {
   imports = [
     arion.nixosModules.arion
-    ../modules/docker.nix
-    ../services/misskey-mk
-    ../services/misskey-mk/backup.nix
-    ../services/cloudflare-tunnel
-    ../services/grafana-alloy
-    ../services/grafana-alloy/docker.nix
-    ../services/grafana-alloy/postgres.nix
+    ../../modules/docker.nix
+    ../../services/misskey-mk
+    ../../services/misskey-mk/backup.nix
+    ../../services/cloudflare-tunnel
+    ../../services/grafana-alloy
+    ../../services/grafana-alloy/docker.nix
+    ../../services/grafana-alloy/postgres.nix
   ];
 
   # Networking
   networking.hostName = "misskey-test";
 
   # Secrets
-  sops.defaultSopsFile = ../secrets/misskey-test.yaml;
+  sops.defaultSopsFile = ../../secrets/misskey-test.yaml;
 
   # Misskey
   services.misskey-mk = {
@@ -28,7 +28,7 @@
   # Misskey backup
   services.misskey-mk-backup = {
     enable = true;
-    sopsFile = ../secrets/rclone-backup.yaml;
+    sopsFile = ../../secrets/rclone-backup.yaml;
   };
 
   # System state version

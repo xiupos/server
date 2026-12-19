@@ -6,7 +6,14 @@
     sops-nix = { url = "github:Mic92/sops-nix"; inputs.nixpkgs.follows = "nixpkgs"; };
   };
 
-  outputs = { nixpkgs, colmena, arion, sops-nix, ... }: {
+  outputs = { nixpkgs, colmena, arion, sops-nix, ... }:
+  let
+    lxc = layer: name: { ... }: {
+      deployment.targetHost = name;
+      deployment.tags = [ layer ];
+      imports = [ ./modules/platform/lxc.nix ./hosts/${layer}/${name}.nix ];
+    };
+  in {
     colmenaHive = colmena.lib.makeHive {
       meta = {
         nixpkgs = import nixpkgs { system = "x86_64-linux"; };
@@ -17,34 +24,18 @@
         imports = [
           sops-nix.nixosModules.sops
           ./modules/common.nix
-          ./modules/lxc.nix
         ];
       };
 
-      chatai = { ... }: {
-        deployment.targetHost = "chatai";
-        imports = [ ./hosts/chatai.nix ];
-      };
+      # Stateless: rebuilt from this repo, no backups
+      chatai = lxc "stateless" "chatai";
+      monitor = lxc "stateless" "monitor";
 
-      misskey-test = { ... }: {
-        deployment.targetHost = "misskey-test";
-        imports = [ ./hosts/misskey-test.nix ];
-      };
-
-      misskey-main = { ... }: {
-        deployment.targetHost = "misskey-main";
-        imports = [ ./hosts/misskey-main.nix ];
-      };
-
-      monitor = { ... }: {
-        deployment.targetHost = "monitor";
-        imports = [ ./hosts/monitor.nix ];
-      };
-
-      pgdb = { ... }: {
-        deployment.targetHost = "pgdb";
-        imports = [ ./hosts/pgdb.nix ];
-      };
+      # Stateful: backed up and deployed with care
+      pgdb = lxc "stateful" "pgdb";
+      # Stateless once their PostgreSQL moves to pgdb
+      misskey-test = lxc "stateful" "misskey-test";
+      misskey-main = lxc "stateful" "misskey-main";
     };
   };
 }
