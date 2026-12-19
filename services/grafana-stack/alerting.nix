@@ -39,7 +39,6 @@ in {
   sops.templates."grafana.env".content = ''
     GF_SMTP_USER=${secret "grafana/smtp_user"}
     GF_SMTP_PASSWORD=${secret "grafana/smtp_password"}
-    GF_SMTP_FROM_ADDRESS=${secret "grafana/alert_email"}
     ALERT_EMAIL=${secret "grafana/alert_email"}
     DISCORD_WEBHOOK_URL=${secret "grafana/discord_webhook_url"}
   '';
@@ -51,6 +50,7 @@ in {
       enabled = true;
       host = "smtp.mail.me.com:587";
       startTLS_policy = "MandatoryStartTLS";
+      from_address = "noreply@xiupos.net";
       from_name = "Grafana";
     };
   };
