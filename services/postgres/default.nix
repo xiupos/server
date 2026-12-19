@@ -12,6 +12,8 @@
     settings = {
       shared_buffers = "2GB";
       max_wal_size = "4GB";
+      wal_compression = "zstd";
+      checkpoint_timeout = "15min";
     };
   };
 }

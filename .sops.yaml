@@ -10,21 +10,28 @@ creation_rules:
   - path_regex: secrets/misskey-test\.yaml$
     key_groups:
       - age:
-          - *misskey-test
           - *larch25102
+          - *misskey-test
           - *yubikey
 
   - path_regex: secrets/misskey-main\.yaml$
     key_groups:
       - age:
-          - *misskey-main
           - *larch25102
+          - *misskey-main
           - *yubikey
 
   - path_regex: secrets/rclone-backup\.yaml$
     key_groups:
       - age:
+          - *larch25102
           - *misskey-main
           - *misskey-test
+          - *yubikey
+
+  - path_regex: secrets/stateful/pgdb\.yaml$
+    key_groups:
+      - age:
+          - *pgdb
           - *larch25102
           - *yubikey
