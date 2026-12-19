@@ -1,8 +1,8 @@
 { config, pkgs, lib, ... }:
 let
-  cfg = config.services.misskey-mk;
+  cfg = config.services.misskey-docker;
 in {
-  options.services.misskey-mk = {
+  options.services.misskey-docker = {
     enable = lib.mkEnableOption "Misskey";
     name = lib.mkOption { type = lib.types.str; };
     url = lib.mkOption { type = lib.types.str; };

@@ -2,8 +2,8 @@
   imports = [
     arion.nixosModules.arion
     ../../modules/docker.nix
-    ../../services/misskey-mk
-    ../../services/misskey-mk/backup.nix
+    ../../services/misskey-docker
+    ../../services/misskey-docker/backup.nix
     ../../services/cloudflare-tunnel
     ../../services/grafana-alloy
     ../../services/grafana-alloy/docker.nix
@@ -17,7 +17,7 @@
   sops.defaultSopsFile = ../../secrets/misskey-test.yaml;
 
   # Misskey
-  services.misskey-mk = {
+  services.misskey-docker = {
     enable = true;
     name = "misskey-mk-dev";
     url = "https://mk-dev.xiupos.net/";
@@ -26,7 +26,7 @@
   };
 
   # Misskey backup
-  services.misskey-mk-backup = {
+  services.misskey-docker-backup = {
     enable = true;
     sopsFile = ../../secrets/rclone-backup.yaml;
   };

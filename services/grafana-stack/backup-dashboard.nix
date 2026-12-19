@@ -83,8 +83,8 @@ let
 
   dashboardJson = {
     id = null;
-    uid = "backup-misskey-mk";
-    title = "Backup — misskey-mk";
+    uid = "backup-misskey-docker";
+    title = "Backup — misskey-docker";
     tags = [ "backup" ];
     timezone = "browser";
     schemaVersion = 41;
@@ -200,7 +200,7 @@ in
       type   = "file";
       disableDeletion = false;
       updateIntervalSeconds = 30;
-      options.path = pkgs.writeTextDir "misskey-mk-backup.json"
+      options.path = pkgs.writeTextDir "misskey-docker-backup.json"
         (builtins.toJSON dashboardJson);
     }
   ];

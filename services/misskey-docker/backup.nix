@@ -1,9 +1,9 @@
 { config, pkgs, lib, ... }:
 let
-  cfg = config.services.misskey-mk-backup;
-  mkName = config.services.misskey-mk.name;
+  cfg = config.services.misskey-docker-backup;
+  mkName = config.services.misskey-docker.name;
 in {
-  options.services.misskey-mk-backup = {
+  options.services.misskey-docker-backup = {
     enable = lib.mkEnableOption "Misskey backup";
     sopsFile = lib.mkOption { type = lib.types.path; };
   };
