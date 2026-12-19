@@ -36,6 +36,7 @@ in {
   };
 
   # Grafana expands $VARS in provisioned contact points (not in rules), keeping these out of the public repo
+  sops.templates."grafana.env".restartUnits = [ "grafana.service" ];
   sops.templates."grafana.env".content = ''
     GF_SMTP_USER=${secret "grafana/smtp_user"}
     GF_SMTP_PASSWORD=${secret "grafana/smtp_password"}
