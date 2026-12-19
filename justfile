@@ -48,6 +48,6 @@ migrate-db host db:
   ssh root@{{host}} "systemctl stop arion-{{db}}.service 'backup-{{db}}-*.timer'"
   ssh root@{{host}} "sudo -u postgres pg_dump -Fc -d {{db}} -f $dump"
   ssh root@{{host}} "cat $dump" | ssh root@pgdb "install -o postgres -m 0600 /dev/stdin $dump"
-  ssh root@pgdb "sudo -u postgres pg_restore -j 3 --no-owner --no-acl --role={{db}} -d {{db}} $dump && sudo -u postgres psql -d {{db}} -c ANALYZE && rm $dump"
+  ssh root@pgdb "sudo -u postgres PGOPTIONS='-c maintenance_work_mem=1GB' pg_restore -j 3 --no-owner --no-acl --role={{db}} -d {{db}} $dump && sudo -u postgres psql -d {{db}} -c ANALYZE && rm $dump"
   ssh root@pgdb "systemctl start pgbackrest-default-full.service"
   echo "Copied; the dump stays on {{host}} at $dump"
