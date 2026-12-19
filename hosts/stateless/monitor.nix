@@ -6,6 +6,7 @@
     ../../services/grafana-stack/homeassistant-dashboard.nix
     ../../services/grafana-alloy
     ../../services/grafana-alloy/rsyslog.nix
+    ../../services/tailscale-https
   ];
 
   # Networking
@@ -21,6 +22,9 @@
     }];
     defaultGateway = "10.0.0.1";
   };
+
+  # Grafana on https://monitor.<tailnet>.ts.net/
+  services.tailscale-https.target = "http://127.0.0.1:3000";
 
   # System state version
   system.stateVersion = "26.05";

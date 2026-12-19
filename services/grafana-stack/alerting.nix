@@ -46,7 +46,7 @@ in {
   systemd.services.grafana.serviceConfig.EnvironmentFile = config.sops.templates."grafana.env".path;
 
   services.grafana.settings = {
-    server.root_url = "http://monitor:3000/";
+    server.root_url = "https://${config.networking.hostName}.tail7b2934.ts.net/";
     smtp = {
       enabled = true;
       host = "smtp.mail.me.com:587";
