@@ -14,6 +14,9 @@
     settings.PasswordAuthentication = false;
   };
 
+  # Cap the RAM journal
+  services.journald.extraConfig = "RuntimeMaxUse=50M";
+
   # Timezone
   time.timeZone = "Asia/Tokyo";
 
