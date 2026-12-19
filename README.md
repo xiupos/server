@@ -106,5 +106,5 @@ Without local age key, use the YubiKey (`age-plugin-yubikey` from mise):
 ```bash
 age-plugin-yubikey --identity > /tmp/yk.txt
 # add the new key to .sops.yaml, then
-SOPS_AGE_KEY_FILE=/tmp/yk.txt sops updatekeys secrets/*/*.yaml
+SOPS_AGE_KEY_FILE=/tmp/yk.txt sops updatekeys secrets/*.yaml secrets/shared/*.yaml
 ```

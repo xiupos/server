@@ -12,9 +12,6 @@
   # Networking
   networking.hostName = "monitor";
 
-  # Secrets
-  sops.defaultSopsFile = ../../secrets/stateless/monitor.yaml;
-
   networking = {
     interfaces.eth0.ipv4.addresses = [{
       address = "10.0.0.17";

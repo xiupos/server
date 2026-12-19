@@ -11,6 +11,7 @@
     lxc = layer: name: { ... }: {
       deployment.targetHost = name;
       deployment.tags = [ layer ];
+      sops.defaultSopsFile = ./secrets/${name}.yaml;
       imports = [ ./modules/platform/lxc.nix ./hosts/${layer}/${name}.nix ];
     };
   in {

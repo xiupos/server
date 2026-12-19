@@ -34,4 +34,4 @@ update:
   nix flake update
 
 update-keys:
-  sops updatekeys secrets/*/*.yaml
+  sops updatekeys secrets/*.yaml secrets/shared/*.yaml
