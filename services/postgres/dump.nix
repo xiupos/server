@@ -1,63 +1,41 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 let
   secret = name: config.sops.placeholder.${name};
 in {
+  services.postgresqlBackup = {
+    enable = true;
+    backupAll = true;
+    compression = "zstd";
+    compressionLevel = 3;
+    # Started by the restic job instead, so the upload always follows the dump
+    startAt = [ ];
+  };
+
   sops.secrets = {
     "b2/key_id" = { };
     "b2/application_key" = { };
     "b2/bucket" = { };
+    "restic/password" = { };
   };
 
-  sops.templates."rclone-b2.conf" = {
-    owner = "postgres";
-    mode = "0400";
-    content = ''
-      [b2]
-      type = b2
-      account = ${secret "b2/key_id"}
-      key = ${secret "b2/application_key"}
-
-      [dest]
-      type = alias
-      remote = b2:${secret "b2/bucket"}/pgdb
+  sops.templates = {
+    "restic-b2.env".content = ''
+      B2_ACCOUNT_ID=${secret "b2/key_id"}
+      B2_ACCOUNT_KEY=${secret "b2/application_key"}
     '';
+    "restic-b2.repo".content = "b2:${secret "b2/bucket"}:restic";
   };
 
-  # Name matched by the backup dashboard
-  systemd.services.backup-pgdb-db-b2 = {
-    description = "Dump PostgreSQL databases to Backblaze B2";
-    requires = [ "postgresql.service" ];
-    after = [ "postgresql.service" "network-online.target" ];
-    wants = [ "network-online.target" ];
-    path = [ config.services.postgresql.package pkgs.rclone pkgs.coreutils ];
-    environment.RCLONE_CONFIG = config.sops.templates."rclone-b2.conf".path;
-    serviceConfig = {
-      Type = "oneshot";
-      User = "postgres";
-      Nice = 19;
-      IOSchedulingClass = "idle";
-    };
-    script = ''
-      set -euo pipefail
-      trap 'echo "backup: Failed" >&2' ERR
-
-      dbs=$(psql -Atc "SELECT datname FROM pg_database WHERE NOT datistemplate AND datname <> 'postgres'")
-      for db in $dbs; do
-        daily="dest:$db/$db-$(date +%a).dump"
-        pg_dump -Fc --compress=zstd "$db" | rclone rcat "$daily"
-        if [ "$(date +%d)" = 01 ]; then
-          rclone copyto "$daily" "dest:$db/$db-$(date +%Y-%m).dump"
-        fi
-        echo "dumped $db"
-      done
-
-      rclone delete --min-age 100d --include "*-[0-9][0-9][0-9][0-9]-[0-9][0-9].dump" dest:
-
-      echo "backup: Succeeded"
-    '';
-  };
-  systemd.timers.backup-pgdb-db-b2 = {
-    wantedBy = [ "timers.target" ];
+  services.restic.backups.pgdb = {
+    initialize = true;
+    repositoryFile = config.sops.templates."restic-b2.repo".path;
+    environmentFile = config.sops.templates."restic-b2.env".path;
+    passwordFile = config.sops.secrets."restic/password".path;
+    backupPrepareCommand = "${config.systemd.package}/bin/systemctl start postgresqlBackup.service";
+    paths = [ config.services.postgresqlBackup.location ];
+    exclude = [ "*.prev.*" "*.in-progress.*" ];
+    pruneOpts = [ "--keep-daily 7" "--keep-weekly 4" "--keep-monthly 3" ];
+    runCheck = true;
     timerConfig = {
       OnCalendar = "03:30";
       Persistent = true;
