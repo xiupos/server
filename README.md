@@ -48,7 +48,7 @@ tailscale up --ssh
 ```bash
 # create age key if need
 mkdir -p /var/lib/sops-nix
-age-keygen -o /var/lib/sops-nix/key.txt
+age-keygen -pq=false -o /var/lib/sops-nix/key.txt # age 1.4 defaults to post-quantum keys; sops support unverified
 # add pub key to .sops.yaml
 ```
 
