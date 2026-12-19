@@ -28,7 +28,6 @@
       };
 
       # Stateless: rebuilt from this repo, no backups
-      chatai = lxc "stateless" "chatai";
       monitor = lxc "stateless" "monitor";
 
       # Stateful: backed up and deployed with care
