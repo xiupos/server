@@ -35,3 +35,19 @@ update:
 
 update-keys:
   sops updatekeys secrets/*.yaml secrets/shared/*.yaml
+
+# Copy a database from its host's local PostgreSQL into the empty one on pgdb.
+# Stops the app; set localDatabase = false for the host and deploy afterwards.
+[confirm("Stop the app and copy its database to pgdb?")]
+migrate-db host db:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  dump=/var/lib/postgresql/migrate-{{db}}.dump
+  tables=$(ssh root@pgdb "sudo -u postgres psql -d {{db}} -Atc \"select count(*) from pg_tables where schemaname = 'public'\"")
+  [ "$tables" = 0 ] || { echo "{{db}} on pgdb is not empty"; exit 1; }
+  ssh root@{{host}} "systemctl stop arion-{{db}}.service 'backup-{{db}}-*.timer'"
+  ssh root@{{host}} "sudo -u postgres pg_dump -Fc -d {{db}} -f $dump"
+  ssh root@{{host}} "cat $dump" | ssh root@pgdb "install -o postgres -m 0600 /dev/stdin $dump"
+  ssh root@pgdb "sudo -u postgres pg_restore -j 3 --no-owner --no-acl --role={{db}} -d {{db}} $dump && sudo -u postgres psql -d {{db}} -c ANALYZE && rm $dump"
+  ssh root@pgdb "systemctl start pgbackrest-default-full.service"
+  echo "Copied; the dump stays on {{host}} at $dump"

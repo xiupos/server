@@ -3,11 +3,9 @@
     arion.nixosModules.arion
     ../../modules/docker.nix
     ../../services/misskey-docker
-    ../../services/misskey-docker/backup.nix
     ../../services/cloudflare-tunnel
     ../../services/grafana-alloy
     ../../services/grafana-alloy/docker.nix
-    ../../services/grafana-alloy/postgres.nix
   ];
 
   # Networking
@@ -20,12 +18,7 @@
     url = "https://mk-dev.xiupos.net/";
     imageTag = "2026.11.1";
     extraConfig = "proxy: http://127.0.0.1:3128";
-  };
-
-  # Misskey backup
-  services.misskey-docker-backup = {
-    enable = true;
-    sopsFile = ../../secrets/shared/rclone-backup.yaml;
+    localDatabase = false;
   };
 
   # System state version
