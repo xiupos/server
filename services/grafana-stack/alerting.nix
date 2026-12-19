@@ -35,7 +35,7 @@ in {
     "grafana/alert_email" = { };
   };
 
-  # Grafana expands $VARS in provisioning files, which keeps these out of the public repo
+  # Grafana expands $VARS in provisioned contact points (not in rules), keeping these out of the public repo
   sops.templates."grafana.env".content = ''
     GF_SMTP_USER=${secret "grafana/smtp_user"}
     GF_SMTP_PASSWORD=${secret "grafana/smtp_password"}
@@ -78,7 +78,6 @@ in {
       }];
     };
 
-    # $$ escapes the provisioning variable expansion
     rules.settings = {
       apiVersion = 1;
       groups = [{
@@ -91,20 +90,20 @@ in {
             uid = "failed-unit";
             title = "Failed systemd unit";
             expr = ''max by (instance, name) (node_systemd_unit_state{state="failed"}) > 0'';
-            summary = "{{ $$labels.instance }}: {{ $$labels.name }} failed";
+            summary = "{{ $labels.instance }}: {{ $labels.name }} failed";
           })
           (rule {
             uid = "stale-job";
             title = "Job has not succeeded recently";
             expr = "time() - job_last_success_timestamp_seconds > job_max_age_seconds";
-            summary = "{{ $$labels.instance }}: {{ $$labels.unit }} last succeeded {{ humanizeDuration $$values.A.Value }} ago";
+            summary = "{{ $labels.instance }}: {{ $labels.unit }} last succeeded {{ humanizeDuration $values.A.Value }} ago";
             for = "0s";
           })
           (rule {
             uid = "host-silent";
             title = "Host stopped reporting";
             expr = "count by (instance) (node_uname_info offset 1h) unless count by (instance) (node_uname_info)";
-            summary = "{{ $$labels.instance }} has sent no metrics for 5 minutes";
+            summary = "{{ $labels.instance }} has sent no metrics for 5 minutes";
           })
         ];
       }];
