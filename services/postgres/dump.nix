@@ -41,4 +41,6 @@ in {
       Persistent = true;
     };
   };
+
+  monitoring.jobs.restic-backups-pgdb = 26 * 3600;
 }

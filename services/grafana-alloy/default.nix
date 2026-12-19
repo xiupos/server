@@ -1,4 +1,6 @@
 { config, pkgs, ... }: {
+  imports = [ ./job-metrics.nix ];
+
   services.alloy.enable = true;
 
   environment.etc."alloy/base.alloy".text = ''
@@ -11,7 +13,15 @@
     }
 
     // System metrics
-    prometheus.exporter.unix "system" {}
+    prometheus.exporter.unix "system" {
+      enable_collectors = ["systemd"]
+      systemd {
+        unit_include = ".+\\.service"
+      }
+      textfile {
+        directory = "${config.monitoring.jobMetricsDir}"
+      }
+    }
 
     prometheus.relabel "system" {
       forward_to = [prometheus.remote_write.monitor.receiver]

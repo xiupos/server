@@ -35,3 +35,10 @@ creation_rules:
           - *pgdb
           - *larch25102
           - *yubikey
+
+  - path_regex: secrets/monitor\.yaml$
+    key_groups:
+      - age:
+          - *larch25102
+          - *monitor
+          - *yubikey

@@ -48,6 +48,8 @@ in {
         echo "backup: Succeeded"
       '';
     };
+    monitoring.jobs."backup-${mkName}-db-r2" = 2 * 3600;
+
     systemd.timers."backup-${mkName}-db-r2" = {
       wantedBy = [ "timers.target" ];
       timerConfig = {

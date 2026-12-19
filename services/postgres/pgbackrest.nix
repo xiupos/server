@@ -52,4 +52,10 @@ in {
   };
 
   services.postgresql.settings.archive_timeout = 60;
+
+  monitoring.jobs = {
+    pgbackrest-default-full = 8 * 86400;
+    # No diff on Sundays
+    pgbackrest-default-diff = 50 * 3600;
+  };
 }

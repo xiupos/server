@@ -1,7 +1,8 @@
 { ... }: {
   imports = [
     ../../services/grafana-stack
-    ../../services/grafana-stack/backup-dashboard.nix
+    ../../services/grafana-stack/alerting.nix
+    ../../services/grafana-stack/dashboards.nix
     ../../services/grafana-stack/homeassistant-dashboard.nix
     ../../services/grafana-alloy
     ../../services/grafana-alloy/rsyslog.nix
@@ -9,6 +10,9 @@
 
   # Networking
   networking.hostName = "monitor";
+
+  # Secrets
+  sops.defaultSopsFile = ../../secrets/monitor.yaml;
 
   networking = {
     interfaces.eth0.ipv4.addresses = [{
