@@ -42,3 +42,19 @@ creation_rules:
           - *larch25102
           - *monitor
           - *yubikey
+
+  - path_regex: secrets/shared/misskey-mk-main\.yaml$
+    key_groups:
+      - age:
+          - *larch25102
+          - *misskey-main
+          - *pgdb
+          - *yubikey
+
+  - path_regex: secrets/shared/misskey-mk-dev\.yaml$
+    key_groups:
+      - age:
+          - *larch25102
+          - *misskey-test
+          - *pgdb
+          - *yubikey

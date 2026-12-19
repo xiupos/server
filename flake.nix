@@ -25,6 +25,7 @@
         imports = [
           sops-nix.nixosModules.sops
           ./modules/common.nix
+          ./modules/databases.nix
         ];
       };
 
