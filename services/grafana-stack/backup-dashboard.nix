@@ -97,7 +97,7 @@ let
         label      = "Instance";
         type       = "query";
         datasource = lokiDs;
-        query      = ''label_values({job="journal",unit=~"backup-.+-db-r2\\.service"},instance)'';
+        query      = ''label_values({job="journal",unit=~"backup-.+-db-.+\\.service"},instance)'';
         refresh    = 2;
         sort       = 1;
         includeAll = false;
@@ -134,30 +134,30 @@ let
         ];
       })
 
-      # ── Row: Google Drive ─────────────────────────────────────────────────── #
+      # ── Row: B2 ───────────────────────────────────────────────────────────── #
       {
-        type = "row"; id = 5; title = "Google Drive";
+        type = "row"; id = 5; title = "B2";
         gridPos = { x = 0; y = 5; w = 24; h = 1; };
         collapsed = false;
       }
       (statPanel {
         id = 6; title = "Successes (selected range)";
         gridPos = { x = 0; y = 6; w = 6; h = 4; };
-        targets = [ (qSuccessCount "backup-.+-db-gdrive\\\\.service") ];
+        targets = [ (qSuccessCount "backup-.+-db-b2\\\\.service") ];
         thresholds = thresholdsSuccess;
       })
       (statPanel {
         id = 7; title = "Failures (selected range)";
         gridPos = { x = 6; y = 6; w = 6; h = 4; };
-        targets = [ (qFailureCount "backup-.+-db-gdrive\\\\.service") ];
+        targets = [ (qFailureCount "backup-.+-db-b2\\\\.service") ];
         thresholds = thresholdsFailure;
       })
       (timeseriesPanel {
-        id = 8; title = "Hourly results — Google Drive";
+        id = 8; title = "Daily results — B2";
         gridPos = { x = 12; y = 6; w = 12; h = 8; };
         targets = [
-          (qSuccessTs "backup-.+-db-gdrive\\\\.service" "GDrive")
-          (qFailureTs "backup-.+-db-gdrive\\\\.service" "GDrive")
+          (qSuccessTs "backup-.+-db-b2\\\\.service" "B2")
+          (qFailureTs "backup-.+-db-b2\\\\.service" "B2")
         ];
       })
 

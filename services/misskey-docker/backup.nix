@@ -55,49 +55,5 @@ in {
         Persistent = true;
       };
     };
-
-    systemd.services."backup-${mkName}-db-gdrive" = {
-      description = "Backup ${mkName} PostgreSQL to Google Drive";
-      requires = [ "postgresql.service" ];
-      after = [ "postgresql.service" ];
-      serviceConfig = {
-        Type = "oneshot";
-        User = "postgres";
-        MemoryMax = "2048M";
-        Nice = 19;
-        IOSchedulingClass = "idle";
-        StateDirectory = "rclone-${mkName}";
-      };
-      script = ''
-        set -euo pipefail
-        trap 'echo "backup: Failed" >&2' ERR
-
-        state_config="/var/lib/rclone-${mkName}/rclone.conf"
-        if [ ! -f "$state_config" ]; then
-          ${pkgs.coreutils}/bin/install -m 0600 ${config.sops.secrets."rclone/config".path} "$state_config"
-        fi
-
-        ${pkgs.postgresql_18}/bin/pg_dump \
-          --no-owner \
-          --no-acl \
-          --clean \
-          --if-exists \
-          ${mkName} \
-          | ${pkgs.gzip}/bin/gzip \
-          | ${pkgs.rclone}/bin/rclone \
-              --config "$state_config" \
-              rcat \
-              gdrive:Backup/Servers/${mkName}/db/dump.sql.gz
-
-        echo "backup: Succeeded"
-      '';
-    };
-    systemd.timers."backup-${mkName}-db-gdrive" = {
-      wantedBy = [ "timers.target" ];
-      timerConfig = {
-        OnCalendar = "*-*-* *:30:00";
-        Persistent = true;
-      };
-    };
   };
 }

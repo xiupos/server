@@ -59,11 +59,10 @@ age-keygen -o /var/lib/sops-nix/key.txt
 systemctl stop cloudflared
 systemctl stop arion-misskey-mk-main
 systemctl stop backup-misskey-mk-main-db-r2.timer
-systemctl stop backup-misskey-mk-main-db-gdrive.timer
 
 # List the backup
 rclone --config /etc/rclone.conf \
-  lsf gdrive:Backup/Servers/misskey-mk-main/db/ \
+  lsf r2:backup/misskey-mk-main/db/ \
   --format "tp" \
   | sort
 
@@ -75,7 +74,7 @@ EOF
 
 # Restore
 rclone --config /etc/rclone.conf \
-  cat gdrive:Backup/Servers/misskey-mk-main/db/dump.sql.gz \
+  cat r2:backup/misskey-mk-main/db/dump.sql.gz \
 | gunzip \
 | sudo -u postgres psql \
     -d misskey-mk-main \
@@ -98,7 +97,6 @@ systemctl staXt cloudflared
 # Start Backup Timers
 # !!! DENGER !!!
 systemctl staXt backup-misskey-mk-main-db-r2.timer
-systemctl staXt backup-misskey-mk-main-db-gdrive.timer
 ```
 
 ## Secrets recovery
