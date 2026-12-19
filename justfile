@@ -1,7 +1,15 @@
 colmena := "nix run --accept-flake-config github:nix-community/colmena --"
 
-check:
+check: check-secrets
   nix flake check
+
+# Every secret must stay decryptable with the recovery YubiKey
+check-secrets:
+  #!/bin/sh
+  key=$(sed -n 's/^  - &yubikey //p' .sops.yaml)
+  test -n "$key" || { echo "no &yubikey in .sops.yaml"; exit 1; }
+  missing=$(find secrets -name '*.yaml' -exec grep -LF "$key" {} +)
+  test -z "$missing" || { echo "not encrypted for the YubiKey:"; echo "$missing"; exit 1; }
 
 deploy:
   {{colmena}} apply --parallel 1

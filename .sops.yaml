@@ -4,6 +4,7 @@ keys:
   - &misskey-test age1ln7h3uleteqp2audj4h3rrjzprgvf4rpfpjc9t2nf40zystruppsw76p26
   - &monitor age1q5hs2dutmgn58gg7ajlhl3slhml5e7tsf5qywuxewgm3sqzkd46s72j0uv
   - &pgdb age10thm320uk8vnyhjx5f2x5nwjy49vx309s3948rzd5agutpdgqsuq0lku6p
+  - &yubikey age1tagpq12ujj3rmuhr86jmhs70qtuvu03y3xtevsd3tqfgznwxdu055avmss939r452mkx2urypvt6ath2px4j9cj6fngxu4zvu7xc4cxa33e233ckmee0zlqwfm5eyfnknqtsnndvqrx5tuvyv282p93qg2f34fpasexpa6c7xg6asuwvzeqfejnun7ef7vhskup62743dzv93fqhpujl8vcxdq7jmpelzx43rf9wl5d868yuvmv6y2p879ft2fqk7njeuyuxr2ac5fwqa2hu02v05t5jn8w79k2yje0adewwjsdqxt9sqcyegnfzxz8v9rctdh425tvx8ce9th8lxtse45yrwud3gjczpymxpgvq3fsaau56ke989k433vanymq2nrn3fggy2kea78nd90vs6dyzqd3ktce5zn4h7w2wf6e2n98e5esvpzx05nr34dfgeyxv32vund0t682hnchyk2h9dn8xdnef9ktfpn5q9xffva2f5twenwx9cfu4f96raps5q2y2sd0nplfqxyn75ce0m8wmrknfwuz6scc4v9d2cskh59w9answlu33hk0ugvkxfrmuqsx9pdqyy7mdha96vf9fvmhqc2wee02fjm2ekm5wnpg3y4y9dyfvyusuh7tge2y7z7hegz588fhsal0s5d0jr2x4g2qz9pyjz9kp0vfnvmvk68v7z33f6ejjf5h9qpvykmckefk6243cn8nz9cfrkycu3jzck8fx2ran3q08lnw95uz48lz36xgum2pe54l66p9gq2mth4jdcrpdpv5dcv62zc8dr8cmtqce9dqxq60mp278qn39ckeggws9w0le3pj49tdhregfp0dgcmx4sj2szk4wxgx7y5p6g0vkrc2xgt2p5eqf5qjdcpktjvwnn2yfw30xagltzqqrkrfejwcckdn942dw6fgt4558e8kkap3gqm0pc0yr9u80tzrp6y4a828966xed6z2t0dxwglge4jhwqy7xqcsygdnp5udqef2yf99ws2vh5ffwng9zy35ggep8z8szwg90feqxuu7g755ajjs285t0aedn65zev5efjjccqm8w9rkcue0yg8gfhun94zaxrc6ukkwy8nww2cunuugnd4p5vxsyrka56s3x9hvyhm9mhpje3svt2599x2cfpws76c6yvykyyxrsrwre50d4y25gev730j7ag03gg3md3q02hh2yvljtg439zkwcmxv200xrrcuj4dk9644yrcgpxwkxcnxwjg8pnslqshkchnek426gsntgv6en64p9lcga84gauctkrgvel27pg5adptj2kqsfzhapuz8juegqmq4w0l2dczayx4n6k0vmkcwhdqwdc792kfpfcn5tjzdvt658aevr9e3skam7fd0kqsdrztp8uvk96wpccqskmgjsj3nznldn8npvxxhdz5n2fe707cu8gcu7n9pxt30u8hute0vupceqnsdy30zqywzx9685ug88s9jngtvm3qumz9e6rzryh4zk5j4cl5q5f6a6n8ve4euzuvxynej732ywlvy5lxfzex5cfpg7dp9ylswfem2p32zupf2yen93qzjs83y6vjyq3jve8we588u2eyvkzkgffaxzz0kkv4uw80gdmv4u3wvyt5cj0kzatv635n7x8y5mws4cmfd3l284q2yzkc3wjdzca3p67t5fgja2ydpdjrunzt8qc3zsdzp48qa4q5nq4x520n90sp9h7a6jm6g2ke3093m67p28r9j8x9er2kzzp0tlcz2tqy8wt6fgww6srr9qhrszzwk8ktv8lsegs7kmx5245m8m9qu0zjk4rs7g3teak0nyt2nyx2v8lrgwm5lyf9pxwf3aqa3vv43hxz57d7sv8qjsyv44zmsvvq3eupfmamfvdj90jejmud89jpyyny4a78s0xurud22gqpncuph2tpkr5pnnkyrn0480p0nm2yd5paf3yma67p8vkjx4kt4qksq85a
 
 creation_rules:
   - path_regex: secrets/misskey-test\.yaml$
@@ -11,12 +12,14 @@ creation_rules:
       - age:
           - *misskey-test
           - *larch25102
+          - *yubikey
 
   - path_regex: secrets/misskey-main\.yaml$
     key_groups:
       - age:
           - *misskey-main
           - *larch25102
+          - *yubikey
 
   - path_regex: secrets/rclone-backup\.yaml$
     key_groups:
@@ -24,3 +27,4 @@ creation_rules:
           - *misskey-main
           - *misskey-test
           - *larch25102
+          - *yubikey
