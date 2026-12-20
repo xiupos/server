@@ -1,6 +1,7 @@
 { config, ... }:
 let
   systemctl = "${config.systemd.package}/bin/systemctl";
+  secret = name: config.sops.placeholder.${name};
   # DynamicUser's real path
   dataDir = "/var/lib/private/${config.services.matrix-tuwunel.stateDirectory}";
 in {
@@ -10,8 +11,30 @@ in {
       ip_source = "cf_connecting_ip";
       # For QR login
       oidc_native_auth = true;
+      media_storage_providers = [ "r2" ];
+      storage_provider.r2.s3 = {
+        bucket = "tuwunel-matrix";
+        region = "auto";
+      };
     };
   };
+
+  sops.secrets = {
+    "r2/endpoint" = { };
+    "r2/access_key_id" = { };
+    "r2/secret_access_key" = { };
+  };
+
+  # Keeps the R2 credentials out of the store
+  sops.templates."tuwunel-r2.env" = {
+    content = ''
+      TUWUNEL_STORAGE_PROVIDER__R2__S3__ENDPOINT=${secret "r2/endpoint"}
+      TUWUNEL_STORAGE_PROVIDER__R2__S3__KEY=${secret "r2/access_key_id"}
+      TUWUNEL_STORAGE_PROVIDER__R2__S3__SECRET=${secret "r2/secret_access_key"}
+    '';
+    restartUnits = [ "tuwunel.service" ];
+  };
+  systemd.services.tuwunel.serviceConfig.EnvironmentFile = config.sops.templates."tuwunel-r2.env".path;
 
   resticB2.repository = "matrix";
 
