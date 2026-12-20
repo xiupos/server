@@ -27,6 +27,7 @@
           ./modules/common.nix
           ./modules/databases.nix
           ./modules/restic-b2.nix
+          ./modules/monitoring.nix
         ];
       };
 
@@ -34,6 +35,7 @@
       monitor = lxc "stateless" "monitor";
       misskey-test = lxc "stateless" "misskey-test";
       misskey-main = lxc "stateless" "misskey-main";
+      sentinel = lxc "stateless" "sentinel";
 
       # Stateful: backed up and deployed with care
       pgdb = lxc "stateful" "pgdb";

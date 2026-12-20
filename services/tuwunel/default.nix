@@ -4,6 +4,7 @@ let
   secret = name: config.sops.placeholder.${name};
   # DynamicUser's real path
   dataDir = "/var/lib/private/${config.services.matrix-tuwunel.stateDirectory}";
+  global = config.services.matrix-tuwunel.settings.global;
 in {
   services.matrix-tuwunel = {
     enable = true;
@@ -35,6 +36,15 @@ in {
     restartUnits = [ "tuwunel.service" ];
   };
   systemd.services.tuwunel.serviceConfig.EnvironmentFile = config.sops.templates."tuwunel-r2.env".path;
+
+  monitoring.endpoints = [
+    {
+      name = "federation";
+      url = "${global.well_known.client}/_matrix/federation/v1/version";
+      conditions = [ "[BODY].server.name == Tuwunel" ];
+    }
+    { name = "delegation"; url = "https://${global.server_name}/.well-known/matrix/server"; }
+  ];
 
   resticB2.repository = "matrix";
 

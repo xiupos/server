@@ -46,6 +46,8 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    monitoring.endpoints = [ { name = cfg.name; url = cfg.url; } ];
+
     virtualisation.arion.projects."${cfg.name}".settings = {
       project.name = cfg.name;
 

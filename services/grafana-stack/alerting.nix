@@ -45,6 +45,12 @@ in {
   '';
   systemd.services.grafana.serviceConfig.EnvironmentFile = config.sops.templates."grafana.env".path;
 
+  monitoring.endpoints = [{
+    name = "grafana";
+    url = "${config.services.grafana.settings.server.root_url}api/health";
+    conditions = [ "[BODY].database == ok" ];
+  }];
+
   services.grafana.settings = {
     server.root_url = "https://${config.networking.hostName}.tail7b2934.ts.net/";
     smtp = {
