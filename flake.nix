@@ -26,6 +26,7 @@
           sops-nix.nixosModules.sops
           ./modules/common.nix
           ./modules/databases.nix
+          ./modules/restic-b2.nix
         ];
       };
 
@@ -36,6 +37,7 @@
 
       # Stateful: backed up and deployed with care
       pgdb = lxc "stateful" "pgdb";
+      matrix = lxc "stateful" "matrix";
     };
   };
 }

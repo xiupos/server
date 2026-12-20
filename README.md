@@ -99,6 +99,16 @@ restic-pgdb dump latest /var/backup/postgresql/all.sql.zstd | zstd -d > /tmp/all
 systemctl staXt arion-misskey-mk-main
 ```
 
+Matrix host: rebuild as in [LXC](#lxc), then restore restic (B2) over the empty server of the first deploy.
+
+```bash
+systemctl stop tuwunel
+restic-matrix snapshots
+rm -rf /var/lib/private/tuwunel
+restic-matrix restore latest --target /
+systemctl start tuwunel
+```
+
 ## Secrets recovery
 
 Without local age key, use the YubiKey (`age-plugin-yubikey` from mise):
