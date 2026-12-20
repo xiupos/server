@@ -30,7 +30,11 @@ in {
       compress-type = "zst";
       process-max = 2;
       start-fast = true;
+      # Pushes WAL in parallel so bursts such as a restore do not pile up
+      archive-async = true;
+      spool-path = "/var/spool/pgbackrest";
     };
+    commands.archive-push.process-max = 4;
     repos.r2 = {
       type = "s3";
       s3-bucket = "backup";
@@ -52,6 +56,10 @@ in {
   };
 
   services.postgresql.settings.archive_timeout = 60;
+
+  systemd.tmpfiles.rules = [ "d /var/spool/pgbackrest 0750 postgres postgres -" ];
+  # archive_command runs inside postgresql.service, which has ProtectSystem=strict
+  systemd.services.postgresql.serviceConfig.ReadWritePaths = [ "/var/spool/pgbackrest" ];
 
   monitoring.jobs = {
     pgbackrest-default-full = 8 * 86400;

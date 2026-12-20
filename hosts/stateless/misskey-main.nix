@@ -9,16 +9,14 @@
   ];
 
   # Networking
-  networking.hostName = "misskey-test";
+  networking.hostName = "misskey-main";
 
   # Misskey
   services.misskey-docker = {
     enable = true;
-    name = "misskey-mk-dev";
-    url = "https://mk-dev.xiupos.net/";
+    name = "misskey-mk-main";
+    url = "https://mk.xiupos.net/";
     imageTag = "2026.11.1";
-    extraConfig = "proxy: http://127.0.0.1:3128";
-    localDatabase = false;
   };
 
   # System state version

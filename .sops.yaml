@@ -21,14 +21,6 @@ creation_rules:
           - *misskey-main
           - *yubikey
 
-  - path_regex: secrets/shared/rclone-backup\.yaml$
-    key_groups:
-      - age:
-          - *larch25102
-          - *misskey-main
-          - *misskey-test
-          - *yubikey
-
   - path_regex: secrets/pgdb\.yaml$
     key_groups:
       - age:

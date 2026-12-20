@@ -54,49 +54,49 @@ age-keygen -pq=false -o /var/lib/sops-nix/key.txt # age 1.4 defaults to post-qua
 
 ## Restore
 
+Misskey hosts: rebuild as in [LXC](#lxc), after deleting the old Tailscale node.
+Databases: pgBackRest (R2) or restic (B2) on pgdb.
+
 ```bash
-# Stop services w/o db
-systemctl stop cloudflared
+# On the app host
 systemctl stop arion-misskey-mk-main
-systemctl stop backup-misskey-mk-main-db-r2.timer
 
-# List the backup
-rclone --config /etc/rclone.conf \
-  lsf r2:backup/misskey-mk-main/db/ \
-  --format "tp" \
-  | sort
+# On pgdb
+sudo -u pgbackrest pgbackrest --stanza=default info
 
-# Drop and Create DB
-sudo -u postgres psql <<'EOF'
-DROP DATABASE IF EXISTS "misskey-mk-main";
-CREATE DATABASE "misskey-mk-main";
-EOF
+# One database, via a side cluster
+# After DROP DATABASE: --type=lsn --target-exclusive at the drop (pg_waldump)
+d=/var/lib/pgbackrest-dr
+install -d -o postgres -g postgres -m 700 $d
+sudo -u postgres pgbackrest --stanza=default --pg1-path=$d restore \
+  --db-include=misskey-mk-main --archive-mode=off \
+  --type=time --target="2026-12-20 00:00:00+09" --target-action=promote
 
-# Restore
-rclone --config /etc/rclone.conf \
-  cat r2:backup/misskey-mk-main/db/dump.sql.gz \
-| gunzip \
-| sudo -u postgres psql \
-    -d misskey-mk-main \
-    -v ON_ERROR_STOP=1
+# Before the side cluster starts: RemoveIPC breaks it
+sudo -u postgres psql -c 'DROP DATABASE IF EXISTS "misskey-mk-main" WITH (FORCE)'
+systemctl restart postgresql-setup.service
 
-# Check # of tables and notes
-sudo -u postgres psql -d misskey-mk-main -c "\dt" | head -20
-sudo -u postgres psql -d misskey-mk-main -c "SELECT COUNT(*) FROM \"note\";"
+sudo -u postgres pg_ctl -D $d -l /tmp/pg-dr.log -w \
+  -o "-p 5433 -c listen_addresses= -c unix_socket_directories=/tmp -c archive_mode=off" start
+sudo -u postgres psql -h /tmp -p 5433 -Atc 'select pg_is_in_recovery()' # until f
 
-# Start misskey
-systemctl start arion-misskey-mk-main
+sudo -u postgres pg_dump -h /tmp -p 5433 -Fc -d misskey-mk-main \
+  | sudo -u postgres pg_restore -d misskey-mk-main --no-owner --no-acl --role=misskey-mk-main
+sudo -u postgres psql -d misskey-mk-main -c ANALYZE -c 'SELECT count(*) FROM note'
+sudo -u postgres pg_ctl -D $d -m fast stop && rm -rf $d
 
-# Check misskey log
-journalctl -u arion-misskey-mk-main -f
+# Whole cluster
+systemctl stop postgresql
+sudo -u postgres pgbackrest --stanza=default --delta restore
+systemctl start postgresql
 
-# Start Cloudflare Tunnel
+# restic
+restic-pgdb snapshots
+restic-pgdb dump latest /var/backup/postgresql/all.sql.zstd | zstd -d > /tmp/all.sql
+
+# On the app host
 # !!! DENGER !!!
-systemctl staXt cloudflared
-
-# Start Backup Timers
-# !!! DENGER !!!
-systemctl staXt backup-misskey-mk-main-db-r2.timer
+systemctl staXt arion-misskey-mk-main
 ```
 
 ## Secrets recovery

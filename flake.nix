@@ -31,12 +31,11 @@
 
       # Stateless: rebuilt from this repo, no backups
       monitor = lxc "stateless" "monitor";
+      misskey-test = lxc "stateless" "misskey-test";
+      misskey-main = lxc "stateless" "misskey-main";
 
       # Stateful: backed up and deployed with care
       pgdb = lxc "stateful" "pgdb";
-      # Stateless once their PostgreSQL moves to pgdb
-      misskey-test = lxc "stateful" "misskey-test";
-      misskey-main = lxc "stateful" "misskey-main";
     };
   };
 }
