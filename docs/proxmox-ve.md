@@ -19,6 +19,23 @@ sudo tailscale up --ssh # login to tailscale
 tailscale serve --bg https+insecure://localhost:8006
 ```
 
+## Pin the NIC name
+
+Major upgrades may rename NICs, and `/etc/network/interfaces` refers to them by name.
+
+```sh
+# Type=ether: vmbr0 shares the MAC
+cat > /etc/systemd/network/10-eno1.link <<'EOF'
+[Match]
+MACAddress=<MAC of eno1>
+Type=ether
+
+[Link]
+Name=eno1
+EOF
+update-initramfs -u -k all
+```
+
 ## Create new subnet
 
 ```sh
