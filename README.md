@@ -95,7 +95,7 @@ restic-pgdb snapshots
 restic-pgdb dump latest /var/backup/postgresql/all.sql.zstd | zstd -d > /tmp/all.sql
 
 # On the app host
-# !!! DENGER !!!
+# !!! DANGER !!!
 systemctl staXt arion-misskey-mk-main
 ```
 
