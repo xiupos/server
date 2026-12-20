@@ -10,7 +10,9 @@
       host  all all ::1/128 trust
     '';
     settings = {
+      # 1/4 and 3/4 of the 8G container
       shared_buffers = "2GB";
+      effective_cache_size = "6GB";
       max_wal_size = "4GB";
       wal_compression = "zstd";
       checkpoint_timeout = "15min";
