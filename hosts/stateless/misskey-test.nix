@@ -16,7 +16,7 @@
     enable = true;
     name = "misskey-mk-dev";
     url = "https://mk-dev.xiupos.net/";
-    imageTag = "2026.11.1";
+    imageTag = "2026.12.0";
     extraConfig = "proxy: http://127.0.0.1:3128";
   };
 
