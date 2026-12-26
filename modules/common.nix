@@ -13,6 +13,10 @@
     enable = true;
     settings.PasswordAuthentication = false;
   };
+  users.users.root.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHif68jHD25lpO2SPenEnXKxhBG69nO2J709/FP6XoTW me@xiupos.net larch25102"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBbaGyOys+aAPvovIOBC5Z+OnEW4UbjAFk+eI4oIZoVv openpgp:0x27FDCC52"
+  ];
 
   # Cap the RAM journal
   services.journald.settings.Journal.RuntimeMaxUse = "50M";
