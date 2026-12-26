@@ -11,7 +11,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/Proxmo
 
 ```sh
 curl -fsSL https://tailscale.com/install.sh | sh
-sudo tailscale up # login to tailscale
+sudo tailscale up
 
 # Set ACL tags and disable key expiry
 # https://login.tailscale.com/admin/machines
@@ -82,19 +82,22 @@ tailscale set --advertise-routes=10.x.0.0/24
 Host `btusb` grabs Intel adapters while they re-enumerate during firmware load, so the VM never sees `hci0`. Keep it off the host.
 
 ```sh
-lsusb | grep -i bluetooth  # e.g. 8087:0026
+# ID, e.g. 8087:0026
+lsusb | grep -i bluetooth
 
 echo 'blacklist btusb' > /etc/modprobe.d/blacklist-btusb.conf
 modprobe -r btusb
 
-qm set <vmid> -usb0 host=8087:0026  # by ID, not port
+# By ID, not port
+qm set <vmid> -usb0 host=8087:0026
 qm reboot <vmid>
 ```
 
 Check:
 
 ```sh
-ls /sys/class/bluetooth              # host: empty, guest: hci0
+# Host: empty, guest: hci0
+ls /sys/class/bluetooth
 echo 'info usb' | qm monitor <vmid>
 ```
 

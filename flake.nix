@@ -31,14 +31,12 @@
         ];
       };
 
-      # Stateless: rebuilt from this repo, no backups
       monitor = lxc "stateless" "monitor";
       misskey-test = lxc "stateless" "misskey-test";
       misskey-main = lxc "stateless" "misskey-main";
       sentinel = lxc "stateless" "sentinel";
       pds = lxc "stateless" "pds";
 
-      # Stateful: backed up and deployed with care
       pgdb = lxc "stateful" "pgdb";
       matrix = lxc "stateful" "matrix";
     };

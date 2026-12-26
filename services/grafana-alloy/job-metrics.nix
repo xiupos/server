@@ -21,19 +21,19 @@ in {
     jobs = lib.mkOption {
       type = lib.types.attrsOf lib.types.ints.positive;
       default = { };
-      description = "Services to watch, mapped to the seconds allowed between successes.";
+      description = "Services and the max seconds between successes.";
     };
   };
 
   config = {
     systemd.tmpfiles.rules = [ "d ${dir} 0755 root root -" ];
 
-    # "+" runs it as root whatever User= the job has
+    # "+": as root, whatever User=
     systemd.services = lib.mapAttrs (unit: maxAge: {
       serviceConfig.ExecStartPost = [ "+${record unit maxAge}" ];
     }) jobs;
 
-    # A removed job would otherwise stay stale forever
+    # Else removed jobs stay stale
     system.activationScripts.job-metrics = ''
       for f in ${dir}/*.prom; do
         [ -e "$f" ] || continue

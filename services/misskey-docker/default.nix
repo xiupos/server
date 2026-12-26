@@ -61,7 +61,7 @@ in {
       };
     };
 
-    # Daily restart of the Misskey web service to prevent memory leaks
+    # Memory leaks
     systemd.services."restart-${cfg.name}" = {
       description = "Daily restart of ${cfg.name} web service";
       serviceConfig.Type = "oneshot";

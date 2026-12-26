@@ -3,7 +3,7 @@ let
   discord = [ { type = "discord"; } ];
   others = lib.filterAttrs (host: _: host != config.networking.hostName) nodes;
 
-  # No alerts: a dead host at home is Grafana's job
+  # No alerts: Grafana covers dead hosts
   ssh = host: {
     name = host;
     group = "ssh";

@@ -1,4 +1,4 @@
-# The tailscale.serve module only covers Tailscale Services (svc:), not the node's own name
+# tailscale.serve covers only svc:, not the node's name
 { config, lib, ... }:
 let
   cfg = config.services.tailscale-https;

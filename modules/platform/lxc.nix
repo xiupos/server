@@ -1,4 +1,4 @@
-# Proxmox LXC specifics; service modules must not depend on these
+# Proxmox LXC only; services must not depend on it
 { ... }: {
   boot.isContainer = true;
   nix.settings.sandbox = false;

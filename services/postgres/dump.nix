@@ -4,7 +4,7 @@
     backupAll = true;
     compression = "zstd";
     compressionLevel = 3;
-    # Started by the restic job instead, so the upload always follows the dump
+    # Run by the restic job, before the upload
     startAt = [ ];
   };
 

@@ -7,7 +7,7 @@
       };
     });
     default = { };
-    description = "Databases on pgdb; each has a same-named role whose password is in secrets/shared/<name>.yaml.";
+    description = "Databases on pgdb; passwords in secrets/shared/<name>.yaml.";
   };
 
   config.databases = {

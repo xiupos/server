@@ -2,8 +2,7 @@
 let
   promDs = { type = "prometheus"; uid = "prometheus"; };
 
-  # Metrics are pushed by the Alloy add-on on Home Assistant
-  # (homeassistant/addons/alloy) with job="homeassistant".
+  # Pushed by homeassistant/addons/alloy
   q = expr: legendFormat: {
     datasource = promDs;
     inherit expr legendFormat;
@@ -77,7 +76,7 @@ let
     time = { from = "now-24h"; to = "now"; };
 
     panels = [
-      # ── Bedroom ──────────────────────────────────────────────────────────── #
+      # Bedroom
       (row 1 "Bedroom" 0)
       (stat {
         id = 2; title = "Temperature";
@@ -104,7 +103,7 @@ let
         unit = "percent"; min = 0; max = 100;
       })
 
-      # ── Devices ──────────────────────────────────────────────────────────── #
+      # Devices
       (row 6 "Devices" 9)
       {
         type = "state-timeline"; id = 7; title = "On / off";
@@ -132,7 +131,7 @@ let
         };
       }
 
-      # ── Health ───────────────────────────────────────────────────────────── #
+      # Health
       (row 8 "Health" 18)
       {
         type = "bargauge"; id = 9; title = "Battery";

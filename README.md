@@ -1,61 +1,48 @@
 # Server
 
 ```bash
-just deploy-on [host name]
-# or
-nix run github:zhaofengli/colmena -- apply --on [host name]
+just deploy-on <host>
+just deploy-stateless
+just deploy-stateful
 ```
-
-Hosts are split into layers (`hosts/stateless/`, `hosts/stateful/`), tagged in `flake.nix`.
-
-- `just deploy-stateless`: hosts rebuilt from this repo, no backups
-- `just deploy-stateful`: hosts holding data; asks for confirmation
 
 ## LXC
 
-- Network: IPv4, IPv6 -> DHCP
-- DNS Servers: `1.1.1.1`
+- Network: DHCP (IPv4, IPv6), DNS `1.1.1.1`
+- Device passthrough: `/dev/net/tun`
 
-Before launching
-
-- Resources → Add → Device Passthrough: `/dev/net/tun` (for Tailscale)
-
-`/etc/pve/lxc/[CT ID].conf` on Proxmox
+`/etc/pve/lxc/<id>.conf`:
 
 ```
 lxc.apparmor.profile: unconfined
 lxc.mount.entry: /dev/null sys/module/apparmor/parameters/enabled none bind 0 0
 ```
 
-Login to LXC via SSH
+In the LXC:
 
 ```bash
-passwd # set password
-
+passwd
 ln -sfn /nix/var/nix/profiles/system/init /sbin/init
 ln -sfn /nix/var/nix/profiles/system/init /init
 ```
 
-After first deploy
+After the first deploy: `tailscale up`, then set ACL tags and disable key expiry.
+
+## Host key
 
 ```bash
-tailscale up
-# Set ACL tags and disable key expiry
-```
-
-## Common
-
-```bash
-# create age key if need
 mkdir -p /var/lib/sops-nix
-age-keygen -pq=false -o /var/lib/sops-nix/key.txt # age 1.4 defaults to post-quantum keys; sops support unverified
-# add pub key to .sops.yaml
+# sops: no post-quantum keys
+age-keygen -pq=false -o /var/lib/sops-nix/key.txt
 ```
+
+Add the public key to `.sops.yaml`.
 
 ## Restore
 
-Misskey hosts: rebuild as in [LXC](#lxc), after deleting the old Tailscale node.
-Databases: pgBackRest (R2) or restic (B2) on pgdb.
+- Misskey, PDS: new [LXC](#lxc) (delete the old Tailscale node)
+- pgdb: pgBackRest (R2) or restic (B2)
+- Matrix: new [LXC](#lxc), then restic (B2)
 
 ```bash
 # On the app host
@@ -78,7 +65,8 @@ systemctl restart postgresql-setup.service
 
 sudo -u postgres pg_ctl -D $d -l /tmp/pg-dr.log -w \
   -o "-p 5433 -c listen_addresses= -c unix_socket_directories=/tmp -c archive_mode=off" start
-sudo -u postgres psql -h /tmp -p 5433 -Atc 'select pg_is_in_recovery()' # until f
+# Until f
+sudo -u postgres psql -h /tmp -p 5433 -Atc 'select pg_is_in_recovery()'
 
 sudo -u postgres pg_dump -h /tmp -p 5433 -Fc -d misskey-mk-main \
   | sudo -u postgres pg_restore -d misskey-mk-main --no-owner --no-acl --role=misskey-mk-main
@@ -99,7 +87,7 @@ restic-pgdb dump latest /var/backup/postgresql/all.sql.zstd | zstd -d > /tmp/all
 systemctl staXt arion-misskey-mk-main
 ```
 
-Matrix host: rebuild as in [LXC](#lxc), then restore restic (B2) over the empty server of the first deploy.
+Matrix:
 
 ```bash
 systemctl stop tuwunel
@@ -111,10 +99,10 @@ systemctl start tuwunel
 
 ## Secrets recovery
 
-Without local age key, use the YubiKey (`age-plugin-yubikey` from mise):
+Without the local age key, use the YubiKey (`age-plugin-yubikey` from mise):
 
 ```bash
 age-plugin-yubikey --identity > /tmp/yk.txt
-# add the new key to .sops.yaml, then
+# add it to .sops.yaml, then
 SOPS_AGE_KEY_FILE=/tmp/yk.txt sops updatekeys secrets/*.yaml secrets/shared/*.yaml
 ```

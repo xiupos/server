@@ -15,7 +15,7 @@ in {
   services.postgresql = {
     ensureDatabases = names;
     ensureUsers = map (name: { inherit name; ensureDBOwnership = true; }) names;
-    # Clients come over the tailnet, whose addresses change when a host is rebuilt
+    # Tailnet ranges: addresses change on rebuild
     authentication = lib.mkForce (lib.concatMapStrings (name: ''
       host ${name} ${name} 100.64.0.0/10 scram-sha-256
       host ${name} ${name} fd7a:115c:a1e0::/48 scram-sha-256
