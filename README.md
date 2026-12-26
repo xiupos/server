@@ -39,7 +39,7 @@ ln -sfn /nix/var/nix/profiles/system/init /init
 After first deploy
 
 ```bash
-tailscale up --ssh
+tailscale up
 # Set ACL tags and disable key expiry
 ```
 

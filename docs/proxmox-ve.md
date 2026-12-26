@@ -11,7 +11,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/Proxmo
 
 ```sh
 curl -fsSL https://tailscale.com/install.sh | sh
-sudo tailscale up --ssh # login to tailscale
+sudo tailscale up # login to tailscale
 
 # Set ACL tags and disable key expiry
 # https://login.tailscale.com/admin/machines

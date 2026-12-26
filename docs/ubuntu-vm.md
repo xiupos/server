@@ -4,7 +4,7 @@
 echo '%sudo ALL=(ALL:ALL) NOPASSWD: ALL' | sudo tee -a /etc/sudoers
 
 curl -fsSL https://tailscale.com/install.sh | sh
-sudo tailscale up --ssh # login to tailscale
+sudo tailscale up # login to tailscale
 
 # login via tailscale
 
