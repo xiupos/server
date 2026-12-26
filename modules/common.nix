@@ -5,7 +5,6 @@
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
   # To prevent SSH disconnection during deployment
-  systemd.services.tailscaled.restartIfChanged = false;
   systemd.services.dhcpcd.restartIfChanged = false;
 
   # SSH
