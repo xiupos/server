@@ -87,7 +87,7 @@ restic-pgdb dump latest /var/backup/postgresql/all.sql > /tmp/all.sql
 systemctl staXt arion-misskey-mk-main
 ```
 
-Matrix:
+### Matrix
 
 ```bash
 systemctl stop tuwunel
@@ -95,6 +95,16 @@ restic-matrix snapshots
 rm -rf /var/lib/private/tuwunel
 restic-matrix restore latest --target /
 systemctl start tuwunel
+```
+
+### Knot
+
+```bash
+systemctl stop knot-rs
+restic-knot snapshots
+rm -rf /var/lib/knot
+restic-knot restore latest --target /
+systemctl start knot-rs
 ```
 
 ## Secrets recovery
