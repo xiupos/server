@@ -36,6 +36,7 @@
       misskey-test = lxc "stateless" "misskey-test";
       misskey-main = lxc "stateless" "misskey-main";
       sentinel = lxc "stateless" "sentinel";
+      pds = lxc "stateless" "pds";
 
       # Stateful: backed up and deployed with care
       pgdb = lxc "stateful" "pgdb";

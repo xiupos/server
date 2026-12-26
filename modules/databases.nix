@@ -13,5 +13,6 @@
   config.databases = {
     misskey-mk-main.client = "misskey-main";
     misskey-mk-dev.client = "misskey-test";
+    pds.client = "pds";
   };
 }
