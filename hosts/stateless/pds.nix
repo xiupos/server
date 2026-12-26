@@ -11,7 +11,10 @@
   # AT Protocol PDS
   services.tranquil-pds = {
     version = "0.9.1";
-    settings.server.hostname = "pds.xiupos.net";
+    settings = {
+      server.hostname = "pds.xiupos.net";
+      email.from_address = "noreply@xiupos.net";
+    };
   };
 
   # System state version

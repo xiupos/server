@@ -17,7 +17,7 @@ in {
         # cloudflared
         trusted_proxy_count = 1;
         enable_caddy_on_demand_tls = false;
-        # No comms channel
+        # Invite-only
         disable_account_verification_gate = true;
       };
       # Password via PGPASSWORD
@@ -31,6 +31,12 @@ in {
         backend = "s3";
         s3_bucket = "tranquil-pds";
       };
+      # iCloud+ custom domain
+      email.smarthost = {
+        host = "smtp.mail.me.com";
+        port = 587;
+        tls = "starttls";
+      };
     };
     environmentFiles = [ config.sops.templates."tranquil-pds.env".path ];
   };
@@ -42,6 +48,8 @@ in {
     "r2/endpoint" = { };
     "r2/access_key_id" = { };
     "r2/secret_access_key" = { };
+    "icloud/username" = { };
+    "icloud/app_password" = { };
     "db/${db}" = {
       sopsFile = ../../secrets/shared/${db}.yaml;
       key = "password";
@@ -58,6 +66,8 @@ in {
       AWS_REGION=auto
       AWS_ACCESS_KEY_ID=${secret "r2/access_key_id"}
       AWS_SECRET_ACCESS_KEY=${secret "r2/secret_access_key"}
+      MAIL_SMARTHOST_USERNAME=${secret "icloud/username"}
+      MAIL_SMARTHOST_PASSWORD=${secret "icloud/app_password"}
     '';
     restartUnits = [ "tranquil-pds.service" ];
   };
