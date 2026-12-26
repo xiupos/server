@@ -80,7 +80,7 @@ systemctl start postgresql
 
 # restic
 restic-pgdb snapshots
-restic-pgdb dump latest /var/backup/postgresql/all.sql.zstd | zstd -d > /tmp/all.sql
+restic-pgdb dump latest /var/backup/postgresql/all.sql > /tmp/all.sql
 
 # On the app host
 # !!! DANGER !!!

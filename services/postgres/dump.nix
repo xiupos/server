@@ -2,8 +2,8 @@
   services.postgresqlBackup = {
     enable = true;
     backupAll = true;
-    compression = "zstd";
-    compressionLevel = 3;
+    # Lets restic deduplicate
+    compression = "none";
     # Run by the restic job, before the upload
     startAt = [ ];
   };
