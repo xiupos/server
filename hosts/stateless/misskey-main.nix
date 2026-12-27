@@ -16,7 +16,7 @@
     enable = true;
     name = "misskey-mk-main";
     url = "https://mk.xiupos.net/";
-    imageTag = "2026.12.0";
+    imageTag = "2026.12.1";
   };
 
   # System state version
