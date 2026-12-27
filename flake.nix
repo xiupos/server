@@ -5,9 +5,29 @@
     arion = { url = "github:hercules-ci/arion"; inputs.nixpkgs.follows = "nixpkgs"; };
     sops-nix = { url = "github:Mic92/sops-nix"; inputs.nixpkgs.follows = "nixpkgs"; };
     tangled = { url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is"; inputs.nixpkgs.follows = "nixpkgs"; };
+
+    # MCP
+    pyproject-nix = { url = "github:pyproject-nix/pyproject.nix"; inputs.nixpkgs.follows = "nixpkgs"; };
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+    };
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.uv2nix.follows = "uv2nix";
+    };
+    arxiv-latex-mcp = { url = "github:takashiishida/arxiv-latex-mcp"; flake = false; };
+    inspirehep-mcp = { url = "github:MohamedElashri/inspirehep-mcp"; flake = false; };
+    mcp-auth-proxy = {
+      url = "file+https://github.com/sigbit/mcp-auth-proxy/releases/latest/download/mcp-auth-proxy-linux-amd64";
+      flake = false;
+    };
   };
 
-  outputs = { nixpkgs, colmena, arion, sops-nix, tangled, ... }:
+  outputs = { nixpkgs, colmena, arion, sops-nix, tangled, ... }@inputs:
   let
     lxc = layer: name: { ... }: {
       deployment.targetHost = name;
@@ -19,7 +39,7 @@
     colmenaHive = colmena.lib.makeHive {
       meta = {
         nixpkgs = import nixpkgs { system = "x86_64-linux"; };
-        specialArgs = { inherit arion sops-nix tangled; };
+        specialArgs = { inherit arion sops-nix tangled inputs; };
       };
 
       defaults = { sops-nix, ... }: {
@@ -37,6 +57,7 @@
       misskey-main = lxc "stateless" "misskey-main";
       sentinel = lxc "stateless" "sentinel";
       pds = lxc "stateless" "pds";
+      mcp = lxc "stateless" "mcp";
 
       pgdb = lxc "stateful" "pgdb";
       matrix = lxc "stateful" "matrix";

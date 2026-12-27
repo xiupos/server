@@ -22,6 +22,22 @@
         "type": "github"
       }
     },
+    "arxiv-latex-mcp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798187018,
+        "narHash": "sha256-mzi/1ZqXcBoaszouyQyyNX5/Kg5O6tRqln6JCIplonA=",
+        "owner": "takashiishida",
+        "repo": "arxiv-latex-mcp",
+        "rev": "c4a66894b728d179de7eb594c30c64c756c191a4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "takashiishida",
+        "repo": "arxiv-latex-mcp",
+        "type": "github"
+      }
+    },
     "colmena": {
       "inputs": {
         "nixpkgs": "nixpkgs",
@@ -237,6 +253,34 @@
         "type": "github"
       }
     },
+    "inspirehep-mcp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794682977,
+        "narHash": "sha256-R7fFVCUb5QK9RrfBI9SJ9luZIYmSllpQBUL9k5WWVkE=",
+        "owner": "MohamedElashri",
+        "repo": "inspirehep-mcp",
+        "rev": "75e2f440a19b95e3d9d4a89b49c97f6808803c09",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MohamedElashri",
+        "repo": "inspirehep-mcp",
+        "type": "github"
+      }
+    },
+    "mcp-auth-proxy": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-srioVvUQls+0T6V8ar2z8heldE3zbD6Sn6s/6dwtOag=",
+        "type": "file",
+        "url": "https://github.com/sigbit/mcp-auth-proxy/releases/latest/download/mcp-auth-proxy-linux-amd64"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/sigbit/mcp-auth-proxy/releases/latest/download/mcp-auth-proxy-linux-amd64"
+      }
+    },
     "microvm": {
       "inputs": {
         "nixpkgs": [
@@ -339,13 +383,65 @@
         "type": "github"
       }
     },
+    "pyproject-build-systems": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "pyproject-nix"
+        ],
+        "uv2nix": [
+          "uv2nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794012432,
+        "narHash": "sha256-zBKFTg7tEGApNt+CEKI5+WNNomD5MZqYNBr+r6/Bmdg=",
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "rev": "bdbc5f8dd2ad6136bb2ccecb14f6ec343965b194",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "type": "github"
+      }
+    },
+    "pyproject-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793820880,
+        "narHash": "sha256-NUMabnvaL/0Ah9WM9pBMXEp+dQjMSYjezZ/fNjXouLQ=",
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "rev": "d43f0e74444c1f266c640fc49ce6ce6fb69d33c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "arion": "arion",
+        "arxiv-latex-mcp": "arxiv-latex-mcp",
         "colmena": "colmena",
+        "inspirehep-mcp": "inspirehep-mcp",
+        "mcp-auth-proxy": "mcp-auth-proxy",
         "nixpkgs": "nixpkgs_2",
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
         "sops-nix": "sops-nix",
-        "tangled": "tangled"
+        "tangled": "tangled",
+        "uv2nix": "uv2nix"
       }
     },
     "rust-analyzer-src": {
@@ -505,6 +601,29 @@
       "original": {
         "type": "tarball",
         "url": "https://media.timeless.co/type/Timeless-Type-Family-1.094.zip"
+      }
+    },
+    "uv2nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "pyproject-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793272761,
+        "narHash": "sha256-3CE1CEwprYlHRlRVkXDkhqec0jjF9Cti7tdk8vVDsCM=",
+        "owner": "pyproject-nix",
+        "repo": "uv2nix",
+        "rev": "c361746c7d630d98b972378290547c8d35542a7a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "uv2nix",
+        "type": "github"
       }
     }
   },
