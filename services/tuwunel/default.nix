@@ -17,6 +17,7 @@ in {
         bucket = "tuwunel-matrix";
         region = "auto";
       };
+      turn.cloudflare.token_file = "/run/credentials/tuwunel.service/cloudflare-turn-token";
     };
   };
 
@@ -24,18 +25,25 @@ in {
     "r2/endpoint" = { };
     "r2/access_key_id" = { };
     "r2/secret_access_key" = { };
+    "cloudflare/turn_key_id" = { };
+    "cloudflare/turn_token".restartUnits = [ "tuwunel.service" ];
   };
 
-  # Keeps the R2 credentials out of the store
-  sops.templates."tuwunel-r2.env" = {
+  # Keeps credentials out of the store
+  sops.templates."tuwunel.env" = {
     content = ''
       TUWUNEL_STORAGE_PROVIDER__R2__S3__ENDPOINT=${secret "r2/endpoint"}
       TUWUNEL_STORAGE_PROVIDER__R2__S3__KEY=${secret "r2/access_key_id"}
       TUWUNEL_STORAGE_PROVIDER__R2__S3__SECRET=${secret "r2/secret_access_key"}
+      TUWUNEL_TURN__CLOUDFLARE__KEY_ID=${secret "cloudflare/turn_key_id"}
     '';
     restartUnits = [ "tuwunel.service" ];
   };
-  systemd.services.tuwunel.serviceConfig.EnvironmentFile = config.sops.templates."tuwunel-r2.env".path;
+  systemd.services.tuwunel.serviceConfig = {
+    EnvironmentFile = config.sops.templates."tuwunel.env".path;
+    # DynamicUser can't own sops files
+    LoadCredential = "cloudflare-turn-token:${config.sops.secrets."cloudflare/turn_token".path}";
+  };
 
   monitoring.endpoints = [
     {
