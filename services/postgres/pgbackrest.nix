@@ -1,6 +1,16 @@
 { config, ... }:
 let
   secret = name: config.sops.placeholder.${name};
+  retry = {
+    unitConfig = {
+      StartLimitIntervalSec = "1h";
+      StartLimitBurst = 3;
+    };
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "2min";
+    };
+  };
 in {
   sops.secrets = {
     "r2/endpoint" = { };
@@ -60,6 +70,10 @@ in {
   systemd.tmpfiles.rules = [ "d /var/spool/pgbackrest 0750 postgres postgres -" ];
   # archive_command runs under ProtectSystem=strict
   systemd.services.postgresql.serviceConfig.ReadWritePaths = [ "/var/spool/pgbackrest" ];
+
+  # archive-push's lock (postgres, 0640) can block stanza-create
+  systemd.services.pgbackrest-default-full = retry;
+  systemd.services.pgbackrest-default-diff = retry;
 
   monitoring.jobs = {
     pgbackrest-default-full = 8 * 86400;
