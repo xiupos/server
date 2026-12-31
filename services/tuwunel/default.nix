@@ -1,9 +1,6 @@
 { config, ... }:
 let
-  systemctl = "${config.systemd.package}/bin/systemctl";
   secret = name: config.sops.placeholder.${name};
-  # DynamicUser's real path
-  dataDir = "/var/lib/private/${config.services.matrix-tuwunel.stateDirectory}";
   global = config.services.matrix-tuwunel.settings.global;
 in {
   services.matrix-tuwunel = {
@@ -53,19 +50,4 @@ in {
     }
     { name = "delegation"; url = "https://${global.server_name}/.well-known/matrix/server"; }
   ];
-
-  resticB2.repository = "matrix";
-
-  # Consistent only while stopped
-  services.restic.backups.matrix = config.resticB2.settings // {
-    backupPrepareCommand = "${systemctl} stop tuwunel.service";
-    backupCleanupCommand = "${systemctl} start tuwunel.service";
-    paths = [ dataDir ];
-    timerConfig = {
-      OnCalendar = "04:30";
-      Persistent = true;
-    };
-  };
-
-  monitoring.jobs.restic-backups-matrix = 26 * 3600;
 }

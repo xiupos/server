@@ -1,6 +1,7 @@
 { ... }: {
   imports = [
     ../../services/tuwunel
+    ../../services/tuwunel/backup.nix
     ../../services/cloudflare-tunnel
     ../../services/grafana-alloy
   ];

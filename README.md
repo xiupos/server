@@ -93,8 +93,12 @@ systemctl staXt arion-misskey-mk-main
 systemctl stop tuwunel
 restic-matrix snapshots
 rm -rf /var/lib/private/tuwunel
-restic-matrix restore latest --target /
+restic-matrix restore latest --path /var/lib/private/tuwunel --target /
 systemctl start tuwunel
+
+# Media, with an `r2` rclone remote
+restic-matrix restore latest --path /var/cache/matrix-media --target /tmp/media
+rclone copy /tmp/media/var/cache/matrix-media r2:tuwunel-matrix
 ```
 
 ### Knot
