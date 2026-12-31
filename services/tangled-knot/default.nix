@@ -1,6 +1,5 @@
 { config, tangled, ... }:
 let
-  systemctl = "${config.systemd.package}/bin/systemctl";
   cfg = config.services.tangled.knot-rs;
 in {
   imports = [ tangled.nixosModules.knot-rs ];
@@ -28,19 +27,4 @@ in {
   monitoring.endpoints = [
     { name = "knot"; url = "https://${cfg.settings.server.hostname}/xrpc/_health"; }
   ];
-
-  resticB2.repository = "knot";
-
-  # Git is the database: consistent only while stopped
-  services.restic.backups.knot = config.resticB2.settings // {
-    backupPrepareCommand = "${systemctl} stop knot-rs.service";
-    backupCleanupCommand = "${systemctl} start knot-rs.service";
-    paths = [ cfg.stateDir ];
-    timerConfig = {
-      OnCalendar = "04:45";
-      Persistent = true;
-    };
-  };
-
-  monitoring.jobs.restic-backups-knot = 26 * 3600;
 }

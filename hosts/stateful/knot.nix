@@ -1,6 +1,7 @@
 { ... }: {
   imports = [
     ../../services/tangled-knot
+    ../../services/tangled-knot/backup.nix
     ../../services/cloudflare-tunnel
     ../../services/grafana-alloy
   ];
