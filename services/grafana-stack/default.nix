@@ -9,6 +9,8 @@
 
       server.http_port = 3000;
 
+      database.wal = true;
+
       security = {
         admin_user = "admin";
         admin_password = "admin";
