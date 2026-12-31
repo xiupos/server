@@ -12,6 +12,7 @@ in {
     environmentFile = config.sops.templates."knot.env".path;
     settings = {
       atproto.plc_directory = "https://plc.directory";
+      git.object_format = "sha1";
       # Only the tunnel reaches the listener
       xrpc.trusted_proxy_header = "cf-connecting-ip";
     };
